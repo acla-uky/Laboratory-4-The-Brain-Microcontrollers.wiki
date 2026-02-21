@@ -17,6 +17,8 @@ https://github.com/user-attachments/assets/83c9edb6-226b-4019-a71e-87587ec9ca8e"
 </p>
 ^EXAMPLE IMAGE
 
+NOTE! this section needs the code! I have placed all of the code we used at the bottom of the word document with a brief description of when in the lab process it was used
+
 # Results
 
 
