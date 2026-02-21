@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/83c9edb6-226b-4019-a71e-87587ec9ca8e"
 
 # Results
 
-The initial downloaded code from the Arduino IDE app is as follows:
+The initial downloaded "Blink" code from the Arduino IDE app is as follows:
 
 ```c++
 // the setup function runs once when you press reset or power the board
@@ -36,7 +36,57 @@ void loop() {
   delay(1000);                       // wait for a second
 }
 ```
-This code has two sections: the setup function, which initializes the program and establishes the digital pin as an output, and the loop function, which will indefinitely turn on and off the LED in a perpetual loop.
+This code has two sections: the setup function, which initializes the program and establishes the digital pin as an output, and the loop function, which will indefinitely turn on and off the LED in a perpetual loop. Changing the number in either of the `delay()` commands will change the amount of time that the LED spends on and off, hereby changing the speed that the loop repeats and the flickering rate of the LED.
+
+We found that at a delay time of 11 milliseconds, the light appeared to stay consistently lit. The only changes that we made to the code to accomplish this were changing the `delay()` values to 11, as is shown in the edited loop section below.
+
+```c++
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(11);                       // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+  delay(11);                       // wait for a second
+```
+
+The next section of the lab involved editing the "AnalogueReadSerial" code, which, like the "Blink" code, is a default example program provided by the Arduino IDE app. The unaltered code is as follows:
+
+```c++
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);        // delay in between reads for stability
+}
+```
+Like the first code, this one also contains a setup function, which initializes the communication, and the loop section, which repeatedly reads an input value from the analog pin and prints the value to a scrolling list. 
+
+In order to make the potentiometer on the second circuit control the LED, we made the following alterations to the code:
+
+```c++
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                       // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+  delay(sensorValue);                       // wait for a second
+  
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);        // delay in between reads for stability
+```
+With the addition of the two `digitalWrite()` and `delay()` commands from the Blink program, we were able to map the input value of the pin to a duration for which the LED would blink, allowing us to change the frequency of the LED's flashing using the potentiometer. 
 
 
 
