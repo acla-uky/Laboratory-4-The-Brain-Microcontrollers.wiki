@@ -88,20 +88,48 @@ void loop() {
 ```
 With the addition of the two `digitalWrite()` and `delay()` commands into the loop section from the Blink program, we were able to map the input value of the pin to a duration for which the LED would blink, allowing us to change the frequency of the LED's flashing using the potentiometer. 
 
+Next, we replaced the potentiometer with a photoresistor in series with a 10 kΩ resistor, and made the following changes to the AnalogueSerialRead program:
+
+```c++
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+  
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  
+  int mappedValue = map(sensorValue, 0, 1023, 0, 255);
+  analogWrite(11, mappedValue);
+
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);        // delay in between reads for stability
+}
+
+```
+In the initiation section of the code, we added the `pinMode()` command to initialize digital pin LED_BUILTIN as an output, and in the loop, we established the `mappedValue` variable with the `map()` function and wrote the mapped value to the LED with the `analogWrite()` function. 
 
 
+**Table 1: Photoresistor Output Values from Different Light Sources**
+|Covering Method | Analog Values |
+|:-- | --: |
+| Flashlight | 1010 |
+| Uncovered | 947 |
+| Clear Plastic Bag | 914 |
+| Finger | 583 |
+| Paper on top, finger on bottom | 94 |
+| Completely with sleeve and fist over it | 0 |
+
+_Table 1. Shows the digital output values from different photoresistor input scenarios._
 
 
-**Table 1: Series Circuit Resistors**
-|Resistor | Stated Value (ohms) | True Value (ohms) | Voltage Drop (V)|
-|:-- | :--: | :--: | --:|
-|R1 | 1000 | 980 | 1.199|
-|R2 | 2200 | 2180 | 2.659|
-|R3 | 5100 | 5034 | 6.138|
-
-_Table 1. Displays the resistors' stated values, true measured values, and the measured voltage drop across them for Circuit 1._
-
-^EXAMPLE TABLE
 
 # Discussion
 
