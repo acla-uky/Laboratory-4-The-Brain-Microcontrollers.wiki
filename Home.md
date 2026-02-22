@@ -86,7 +86,7 @@ void loop() {
   Serial.println(sensorValue);
   delay(1);        // delay in between reads for stability
 ```
-With the addition of the two `digitalWrite()` and `delay()` commands from the Blink program, we were able to map the input value of the pin to a duration for which the LED would blink, allowing us to change the frequency of the LED's flashing using the potentiometer. 
+With the addition of the two `digitalWrite()` and `delay()` commands into the loop section from the Blink program, we were able to map the input value of the pin to a duration for which the LED would blink, allowing us to change the frequency of the LED's flashing using the potentiometer. 
 
 
 
