@@ -11,13 +11,19 @@ The first circuit of this lab, which can be seen in image 1, was made based on t
 
 
 <p align="center">
-  <img width="380" height="375" alt="image" src= "
+  <img width="380" height="400" alt="image" src= "
 https://github.com/user-attachments/assets/bc655118-a729-43c8-881e-c09cfd3979ea"
 <br>
   <em>
   <br> Image 1. Initial circuit used to relay Arduino IDE code </em>
 </p>
 
+<p align="center">
+<img width="725" height="519" alt="Lab Notebook BAE 305" src="https://github.com/user-attachments/assets/cb2aa476-5a2d-4d71-9da6-c5d1a18a915d" />
+<br>
+  <em>
+  <br> Image 2. Circuit diagram used for reference of initial circuit </em>
+</p>
 
 # Results
 
