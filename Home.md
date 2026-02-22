@@ -35,8 +35,12 @@ void setup() {
   pinMode(LED_BUILTIN, OUTPUT); 
 
 } 
- 
 
+```
+<p align="center"> <em> Code Set 1. The code initially used to run the LED</em>
+
+Next, the wire connecting the circuit to its voltage source was moved to pin 13 so that PWM could be performed. This allowed the LED to begin blinking based on the rate designated in the code's delay section. This was a number manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this ability, we were able to lower this number to where the LED appeared to be a constant light. The code used can be seen below with a default delay time of 1000 milliseconds. This knowledge was used in the next circuit and section of code. 
+```c++
 // the loop function runs over and over again forever 
 
 void loop() { 
@@ -51,11 +55,70 @@ void loop() {
 
 } 
 ```
-<p align="center"> <em> Code Set 1. The code initially used to run the LED<em>
+<p align="center"> <em> Code Set 2. The code altered used to control the LED's frequency of blinking</em>
 
-Next, the wire connecting the circuit to its voltage source was moved to pin 13 so that PWM could be performed. This allowed the LED to begin blinking based on the rate designated in the code's delay section. This was a number manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this ability, we were able to lower this number to where the LED appeared to be a constant light. This knowledge was used in the next circuit and section of code. 
+Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This was done by connection through pin A0 for the variable resistance provided by the potentiometer. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
 
-A potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. 
+<p align="center">
+  <img width="380" height="430" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
+<br>
+  <em>
+  <br> Image 3. The circuit used with a potentiometer </em>
+</p>
+
+<p align="center">
+  <img width="380" height="400" alt="image" src= "https://github.com/user-attachments/assets/fbd5b38a-cf61-4300-ac4f-37085abf14f5"
+<br>
+  <em>
+  <br> Image 4. The circuit diagram used for reference when adding a potentiometer </em>
+</p>
+
+```c++ 
+// the setup routine runs once when you press reset: 
+
+void setup() { 
+
+  // initialize serial communication at 9600 bits per second: 
+
+  Serial.begin(9600); 
+
+} 
+
+ 
+
+// the loop routine runs over and over again forever: 
+
+void loop() { 
+
+  // read the input on analog pin 0: 
+
+  int sensorValue = analogRead(A0); 
+
+  // print out the value you read: 
+
+  Serial.println(sensorValue); 
+
+  delay(1);        // delay in between reads for stability 
+
+} 
+
+ ```
+<p align="center"> <em> Code 3. The code used to relay information set by the potentiometer to the blinking speed </em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
