@@ -105,16 +105,39 @@ void loop() {
  ```
 <p align="center"> <em> Code 3. The code used to relay information set by the potentiometer to the blinking speed </em></p>
 
+Next, we replaced the potentiometer dial with a photo resistor in series with a resistor. This circuit and its reference diagram can both be seen below. 
+
+<p align="center">
+  <img width="380" height="430" alt="image" src= "https://github.com/user-attachments/assets/7d8f3d6e-ccb7-43f1-9c3e-6ad9d96eed54"
+<br>
+  <em>
+  <br> Image 5. Physical circuit including a photoresistor </em>
+</p>
+
+<p align="center">
+  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/35514322-3025-4549-b3a3-abe7428cf1bf"
+<br>
+  <em>
+  <br> Image 6. Circuit diagram used for reference of circuit including photoresistor </em>
+</p>
 
 
+The serial monitor window displaying values was observed with different objects covering the photo resistor. A few examples are seen below, but other objects included an opaque piece of paper and a sweatshirt sleeve. 
 
 
+<p align="center">
+  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/467bc48e-4b6b-49c6-a86d-195cb0bd3c3e"
+<br>
+  <em>
+  <br> Image 7. Photoresistor being covered with a translucent bag </em>
+</p>
 
-
-
-
-
-
+<p align="center">
+  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/63f62e6f-4a3c-43da-b982-f61d8636a0d8"
+<br>
+  <em>
+  <br> Image 8. Photoresistor with full brightness flash light directly on </em>
+</p>
 
 
 
