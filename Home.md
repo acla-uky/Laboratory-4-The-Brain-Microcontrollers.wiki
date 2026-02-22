@@ -50,14 +50,14 @@ void loop() {
 Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This was done by connection through pin A0 for the variable resistance provided by the potentiometer. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
 
 <p align="center">
-  <img width="380" height="430" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
+  <img width="380" height="415" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
 <br>
   <em>
   <br> Image 3. The circuit used with a potentiometer </em>
 </p>
 
 <p align="center">
-  <img width="380" height="400" alt="image" src= "https://github.com/user-attachments/assets/fbd5b38a-cf61-4300-ac4f-37085abf14f5"
+  <img width="380" height="390" alt="image" src= "https://github.com/user-attachments/assets/fbd5b38a-cf61-4300-ac4f-37085abf14f5"
 <br>
   <em>
   <br> Image 4. The circuit diagram used for reference when adding a potentiometer </em>
@@ -84,7 +84,7 @@ void loop() {
 Next, we replaced the potentiometer dial with a photo resistor in series with a resistor. This circuit and its reference diagram can both be seen below. 
 
 <p align="center">
-  <img width="380" height="430" alt="image" src= "https://github.com/user-attachments/assets/7d8f3d6e-ccb7-43f1-9c3e-6ad9d96eed54"
+  <img width="380" height="420" alt="image" src= "https://github.com/user-attachments/assets/7d8f3d6e-ccb7-43f1-9c3e-6ad9d96eed54"
 <br>
   <em>
   <br> Image 5. Physical circuit including a photoresistor </em>
@@ -109,7 +109,7 @@ The serial monitor window displaying values was observed with different objects 
 </p>
 
 <p align="center">
-  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/63f62e6f-4a3c-43da-b982-f61d8636a0d8"
+  <img width="597" height="535" alt="image" src= "https://github.com/user-attachments/assets/63f62e6f-4a3c-43da-b982-f61d8636a0d8"
 <br>
   <em>
   <br> Image 8. Photoresistor with full brightness flash light directly on </em>
@@ -148,7 +148,7 @@ digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
 Lastly, we observed what a PMW signal looked like on an o-scope. This was done by returning to the circuit from part two (where the potentiometer controlled the brightness of the LED). At first, we were looking at the analog signal which essentially vertically shifted our graphs up because the average was increasing. After switching the signal to be digital, we were able to analyze how the change in potentiometer dial effected the difference in the on and off signal. Examples of the different near-extremes can be seen below. 
 
 <p align="center">
-  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/d54f4c15-f45f-479d-8d2d-4ef5c3b6b75f"
+  <img width="597" height="540" alt="image" src= "https://github.com/user-attachments/assets/d54f4c15-f45f-479d-8d2d-4ef5c3b6b75f"
 <br>
   <em>
   <br> Image 9. O-scope with digital signal on percentage high </em>
@@ -157,7 +157,7 @@ Lastly, we observed what a PMW signal looked like on an o-scope. This was done b
 
 
 <p align="center">
-  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/f4d1b50c-8999-432a-acb5-447be53c4830"
+  <img width="597" height="540" alt="image" src= "https://github.com/user-attachments/assets/f4d1b50c-8999-432a-acb5-447be53c4830"
 <br>
   <em>
   <br> Image 10. O-scope with digital signal on percentage low </em>
