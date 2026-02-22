@@ -47,7 +47,7 @@ void loop() {
 ```
 <p align="center"> <em> Code Set 2. The code altered used to control the LED's frequency of blinking</em>
 
-Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This was done by connection through pin A0 for the variable resistance provided by the potentiometer. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
+Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code denoted "Code 3." This change was done by connection through pin A0 for the variable resistance provided by the potentiometer. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
 
 <p align="center">
   <img width="380" height="415" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
@@ -57,7 +57,7 @@ Next, a potentiometer was connected as can be seen in image 3 based on the refer
 </p>
 
 <p align="center">
-  <img width="380" height="390" alt="image" src= "https://github.com/user-attachments/assets/fbd5b38a-cf61-4300-ac4f-37085abf14f5"
+  <img width="616" height="529" alt="circuit 2 w potent" src="https://github.com/user-attachments/assets/630a3f16-bc69-43b4-a33b-bb62a1f50e88" />"
 <br>
   <em>
   <br> Image 4. The circuit diagram used for reference when adding a potentiometer </em>
@@ -81,7 +81,7 @@ void loop() {
  ```
 <p align="center"> <em> Code 3. The code used to relay information set by the potentiometer to the blinking speed </em></p>
 
-Next, we replaced the potentiometer dial with a photo resistor in series with a resistor. This circuit and its reference diagram can both be seen below. 
+Next, we replaced the potentiometer dial with a photo resistor in series with a resistor. This circuit and its reference diagram can both be seen below. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code further below. 
 
 <p align="center">
   <img width="380" height="420" alt="image" src= "https://github.com/user-attachments/assets/7d8f3d6e-ccb7-43f1-9c3e-6ad9d96eed54"
@@ -91,7 +91,7 @@ Next, we replaced the potentiometer dial with a photo resistor in series with a 
 </p>
 
 <p align="center">
-  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/35514322-3025-4549-b3a3-abe7428cf1bf"
+  <img width="472" height="478" alt="circuit w photo" src="https://github.com/user-attachments/assets/170869da-3ee4-4322-bd53-c9e54472f79b" />"
 <br>
   <em>
   <br> Image 6. Circuit diagram used for reference of circuit including photoresistor </em>
