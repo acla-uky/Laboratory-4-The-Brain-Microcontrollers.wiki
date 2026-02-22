@@ -4,7 +4,7 @@ By: Ada Lasley, Allison Lundy and Jasmyne Huynh
 
 Submitted 2/23/26
 # Introduction
-The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts and circuit elements. We made an LED blink at different rates with Arduino IDE code, then based those rates on an added potentiometer, and lastly used a voltage threshold and photoresistor so it could act as a night light. Returning to the potentiometer allowed us to analyze Pulse Width Modulation (PMW) with DC and AC readings on an oscilloscope (o-scope). 
+The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts and circuit elements. We made an LED blink at different rates with Arduino IDE code, then based those rates on an added potentiometer, and lastly used a voltage threshold and photoresistor so it could act as a night light. Returning to the potentiometer allowed us to analyze Pulse Width Modulation (PMW) with digital and analog signal readings on an oscilloscope (o-scope). 
 
 # Methods/Tests
 The first circuit of this lab, which can be seen in image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in image 2. This circuit was made to connect to connect with the arduino IDE code below. This turned the LED on when connected and ran.  
