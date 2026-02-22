@@ -27,13 +27,9 @@ https://github.com/user-attachments/assets/bc655118-a729-43c8-881e-c09cfd3979ea"
 
 ```c++
 // the setup function runs once when you press reset or power the board 
-
 void setup() { 
-
   // initialize digital pin LED_BUILTIN as an output. 
-
   pinMode(LED_BUILTIN, OUTPUT); 
-
 } 
 
 ```
@@ -42,17 +38,11 @@ void setup() {
 Next, the wire connecting the circuit to its voltage source was moved to pin 13 so that PWM could be performed. This allowed the LED to begin blinking based on the rate designated in the code's delay section. This was a number manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this ability, we were able to lower this number to where the LED appeared to be a constant light. The code used can be seen below with a default delay time of 1000 milliseconds. This knowledge was used in the next circuit and section of code. 
 ```c++
 // the loop function runs over and over again forever 
-
 void loop() { 
-
   digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level) 
-
   delay(1000);                       // wait for a second 
-
   digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW 
-
   delay(1000);                       // wait for a second 
-
 } 
 ```
 <p align="center"> <em> Code Set 2. The code altered used to control the LED's frequency of blinking</em>
@@ -75,31 +65,17 @@ Next, a potentiometer was connected as can be seen in image 3 based on the refer
 
 ```c++ 
 // the setup routine runs once when you press reset: 
-
 void setup() { 
-
   // initialize serial communication at 9600 bits per second: 
-
   Serial.begin(9600); 
-
 } 
-
- 
-
 // the loop routine runs over and over again forever: 
-
 void loop() { 
-
   // read the input on analog pin 0: 
-
   int sensorValue = analogRead(A0); 
-
   // print out the value you read: 
-
   Serial.println(sensorValue); 
-
   delay(1);        // delay in between reads for stability 
-
 } 
 
  ```
@@ -142,61 +118,30 @@ The serial monitor window displaying values was observed with different objects 
 After finding a range of output values from the photoresistor with different objects, a mid-range value was determined. This value essentially was the difference in light detected versus not detected and could be applied to the concept of a night light that must determine the difference in night and day or light and dark. Using this mid range value, an "if-else statement" can be added to the code on Arduino IDE to make the circuit act as a true night light. This change in code can be seen below. 
 
 ```c++
-
 // the setup routine runs once when you press reset: 
-
 void setup() { 
-
   // initialize serial communication at 9600 bits per second: 
-
   Serial.begin(9600); 
-
   // initialize digital pin LED_BUILTIN as an output. 
-
   pinMode(LED_BUILTIN, OUTPUT); 
-
 } 
-
- 
-
 // the loop routine runs over and over again forever: 
-
 void loop() { 
-
   // read the input on analog pin 0: 
-
   int sensorValue = analogRead(A0); 
-
-   
-
 if(sensorValue < 600){ 
-
 //run if true 
-
 digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level) 
-
   delay(10);                       // wait for a second 
-
 } 
-
 else{ 
-
 //run if false 
-
 digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW 
-
   delay(11);                       // wait for a second 
-
- 
-
 } 
-
   // print out the value you read: 
-
   Serial.println(sensorValue); 
-
   delay(1);        // delay in between reads for stability 
-
  ```
 <p align = "center"> <em> Code 4. The code used to make the photoresistor detected values control the LED as a night light</em> </p>
 
