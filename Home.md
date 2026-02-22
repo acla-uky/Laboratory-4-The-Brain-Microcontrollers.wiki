@@ -295,5 +295,14 @@ In the loop, we used the `map()` function so that the read voltage from the pote
 
 # Discussion
 
+# Discussion
+
+During part 1 of this lab, we learned how to send a program to the Arduino through Arduino IDE. The program "Blink" turns the LED on, waits a set amount of time, turns off, and repeats. The program had a setup function to initialize the LED pin, and a loop function to repeatedly switch the LED on and off. We also learned that the minimum delay is 11 ms for the LED to appear continuously on due to persistence of vision. The group found that this could play roles in examples like smoothness of monitors and TVs , FPS, and cinematography.
+
+During part 2, we explored analog signals. Analog depicts a smooth sinusoidal curve with an infinite number of incremental values. Digital only has two options, on or off. Digital is a square wave, has steps, or has intervals that can be counted with fingers. Analog can represent quantities such as colors, time, temperature, or length. Digital is seen in Digital clocks or a multimeter. During the lab the Serial Monitor Refresh rate would change as the potentiometer was moved to control the LED blinking time. As the potentiometer was adjusted, the blinking rate increased and the time delay decreased, which caused a faster refresh rate. Likewise, when the blinking rate was slower and the time delay increased, which caused a slower refresh rate.
+
+During part 3, a photoresistor had been incorporated into the circuit. When using different objects to cover the photoresistor it was seen the minimum value we could reach was 0 when covering with a sweatshirt sleeve. The maximum value the group could reach was 1010 when shining a phone flashlight directly onto the photoresistor. It was also noticed the LED would turn on or off immediately, to the naked eye, when removing a light blocking object. It takes a minimal amount of time, but it appears immediate because the refresh rate was so high that it is perceived to be immediate. So even though the proportion of on or off is being changed, it appears as the voltage is gradually changing because of the switching happening so quickly.
+
+During part 4, the oscilloscope was connected and the potentiometer was used to increase or decrease brightness via PWM signal. With the oscilloscope, it was seen the brighter the light is, the width, or time, of the wave displayed increased. Vice versa, the dimmer the light, the decrease in width, or time. 
 
 # Conclusion
