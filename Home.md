@@ -2,20 +2,22 @@
 # Lab 4 – The Brain: Microcontrollers
 By: Ada Lasley, Allison Lundy and Jasmyne Huynh
 
-Submitted _______
+Submitted 2/23/26
 # Introduction
-
+The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts and circuit elements. We made an LED blink at different rates with Arduino IDE code, then based those rates on an added potentiometer, and lastly used a voltage threshold and photoresistor so it could act as a night light. Returning to the potentiometer allowed us to analyze Pulse Width Modulation (PMW) with DC and AC readings on an oscilloscope (o-scope). 
 
 # Methods/Tests
+The first circuit of this lab, which can be seen in image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in image 2. This circuit was made to connect to connect with the arduino IDE code below. 
+
 
 <p align="center">
   <img width="380" height="375" alt="image" src= "
-https://github.com/user-attachments/assets/83c9edb6-226b-4019-a71e-87587ec9ca8e"
+https://github.com/user-attachments/assets/bc655118-a729-43c8-881e-c09cfd3979ea"
 <br>
   <em>
-  <br> Image 1. Top view of redboard after circuit was completed and soldered </em>
+  <br> Image 1. Initial circuit used to relay Arduino IDE code </em>
 </p>
-^EXAMPLE IMAGE
+
 
 # Results
 
