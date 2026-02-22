@@ -292,9 +292,6 @@ void loop() {
 ```
 In the loop, we used the `map()` function so that the read voltage from the potentiometer would be mapped to a value from 0 to 255, and then wrote the new mapped value to the LED pin using the `analogWrite` function. With this, we were able to use the potentiometer to dim the LED.
 
-
-# Discussion
-
 # Discussion
 
 During part 1 of this lab, we learned how to send a program to the Arduino through Arduino IDE. The program "Blink" turns the LED on, waits a set amount of time, turns off, and repeats. The program had a setup function to initialize the LED pin, and a loop function to repeatedly switch the LED on and off. We also learned that the minimum delay is 11 ms for the LED to appear continuously on due to persistence of vision. The group found that this could play roles in examples like smoothness of monitors and TVs , FPS, and cinematography.
