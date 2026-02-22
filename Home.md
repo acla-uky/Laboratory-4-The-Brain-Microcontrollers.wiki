@@ -139,6 +139,87 @@ The serial monitor window displaying values was observed with different objects 
   <br> Image 8. Photoresistor with full brightness flash light directly on </em>
 </p>
 
+After finding a range of output values from the photoresistor with different objects, a mid-range value was determined. This value essentially was the difference in light detected versus not detected and could be applied to the concept of a night light that must determine the difference in night and day or light and dark. Using this mid range value, an "if-else statement" can be added to the code on Arduino IDE to make the circuit act as a true night light. This change in code can be seen below. 
+
+```c++
+
+// the setup routine runs once when you press reset: 
+
+void setup() { 
+
+  // initialize serial communication at 9600 bits per second: 
+
+  Serial.begin(9600); 
+
+  // initialize digital pin LED_BUILTIN as an output. 
+
+  pinMode(LED_BUILTIN, OUTPUT); 
+
+} 
+
+ 
+
+// the loop routine runs over and over again forever: 
+
+void loop() { 
+
+  // read the input on analog pin 0: 
+
+  int sensorValue = analogRead(A0); 
+
+   
+
+if(sensorValue < 600){ 
+
+//run if true 
+
+digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level) 
+
+  delay(10);                       // wait for a second 
+
+} 
+
+else{ 
+
+//run if false 
+
+digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW 
+
+  delay(11);                       // wait for a second 
+
+ 
+
+} 
+
+  // print out the value you read: 
+
+  Serial.println(sensorValue); 
+
+  delay(1);        // delay in between reads for stability 
+
+ ```
+<p align = "center"> <em> Code 4. The code used to make the photoresistor detected values control the LED as a night light</em> </p>
+
+Lastly, we observed what a PMW signal looked like on an o-scope. This was done by returning to the circuit from part two (where the potentiometer controlled the brightness of the LED). At first, we were looking at the analog signal which essentially vertically shifted our graphs up because the average was increasing. After switching the signal to be digital, we were able to analyze how the change in potentiometer dial effected the difference in the on and off signal. Examples of the different near-extremes can be seen below. 
+
+<p align="center">
+  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/d54f4c15-f45f-479d-8d2d-4ef5c3b6b75f"
+<br>
+  <em>
+  <br> Image 9. O-scope with digital signal on percentage high </em>
+</p>
+
+
+
+<p align="center">
+  <img width="597" height="524" alt="image" src= "https://github.com/user-attachments/assets/f4d1b50c-8999-432a-acb5-447be53c4830"
+<br>
+  <em>
+  <br> Image 10. O-scope with digital signal on percentage low </em>
+</p>
+
+
+
 
 
 
@@ -292,14 +373,8 @@ void loop() {
 ```
 In the loop, we used the `map()` function so that the read voltage from the potentiometer would be mapped to a value from 0 to 255, and then wrote the new mapped value to the LED pin using the `analogWrite` function. With this, we were able to use the potentiometer to dim the LED.
 
+
 # Discussion
 
-During part 1 of this lab, we learned how to send a program to the Arduino through Arduino IDE. The program "Blink" turns the LED on, waits a set amount of time, turns off, and repeats. The program had a setup function to initialize the LED pin, and a loop function to repeatedly switch the LED on and off. We also learned that the minimum delay is 11 ms for the LED to appear continuously on due to persistence of vision. The group found that this could play roles in examples like smoothness of monitors and TVs , FPS, and cinematography.
-
-During part 2, we explored analog signals. Analog depicts a smooth sinusoidal curve with an infinite number of incremental values. Digital only has two options, on or off. Digital is a square wave, has steps, or has intervals that can be counted with fingers. Analog can represent quantities such as colors, time, temperature, or length. Digital is seen in Digital clocks or a multimeter. During the lab the Serial Monitor Refresh rate would change as the potentiometer was moved to control the LED blinking time. As the potentiometer was adjusted, the blinking rate increased and the time delay decreased, which caused a faster refresh rate. Likewise, when the blinking rate was slower and the time delay increased, which caused a slower refresh rate.
-
-During part 3, a photoresistor had been incorporated into the circuit. When using different objects to cover the photoresistor it was seen the minimum value we could reach was 0 when covering with a sweatshirt sleeve. The maximum value the group could reach was 1010 when shining a phone flashlight directly onto the photoresistor. It was also noticed the LED would turn on or off immediately, to the naked eye, when removing a light blocking object. It takes a minimal amount of time, but it appears immediate because the refresh rate was so high that it is perceived to be immediate. So even though the proportion of on or off is being changed, it appears as the voltage is gradually changing because of the switching happening so quickly.
-
-During part 4, the oscilloscope was connected and the potentiometer was used to increase or decrease brightness via PWM signal. With the oscilloscope, it was seen the brighter the light is, the width, or time, of the wave displayed increased. Vice versa, the dimmer the light, the decrease in width, or time. 
 
 # Conclusion
