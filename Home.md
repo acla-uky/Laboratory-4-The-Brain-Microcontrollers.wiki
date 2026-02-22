@@ -7,7 +7,7 @@ Submitted 2/23/26
 The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts and circuit elements. We made an LED blink at different rates with Arduino IDE code, then based those rates on an added potentiometer, and lastly used a voltage threshold and photoresistor so it could act as a night light. Returning to the potentiometer allowed us to analyze Pulse Width Modulation (PMW) with DC and AC readings on an oscilloscope (o-scope). 
 
 # Methods/Tests
-The first circuit of this lab, which can be seen in image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in image 2. This circuit was made to connect to connect with the arduino IDE code below. 
+The first circuit of this lab, which can be seen in image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in image 2. This circuit was made to connect to connect with the arduino IDE code below. This turned the LED on when connected and ran.  
 
 
 <p align="center">
@@ -24,6 +24,40 @@ https://github.com/user-attachments/assets/bc655118-a729-43c8-881e-c09cfd3979ea"
   <em>
   <br> Image 2. Circuit diagram used for reference of initial circuit </em>
 </p>
+
+```c++
+// the setup function runs once when you press reset or power the board 
+
+void setup() { 
+
+  // initialize digital pin LED_BUILTIN as an output. 
+
+  pinMode(LED_BUILTIN, OUTPUT); 
+
+} 
+ 
+
+// the loop function runs over and over again forever 
+
+void loop() { 
+
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level) 
+
+  delay(1000);                       // wait for a second 
+
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW 
+
+  delay(1000);                       // wait for a second 
+
+} 
+```
+<p align="center"> <em> Code Set 1. The code initially used to run the LED<em>
+
+Next, the wire connecting the circuit to its voltage source was moved to pin 13 so that PWM could be performed. This allowed the LED to begin blinking based on the rate designated in the code's delay section. This was a number manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this ability, we were able to lower this number to where the LED appeared to be a constant light. This knowledge was used in the next circuit and section of code. 
+
+A potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. 
+
+
 
 # Results
 
