@@ -1,4 +1,3 @@
-# Laboratory Report for Lab 3 of BAE305 Spring 2026
 # Lab 4 – The Brain: Microcontrollers
 By: Ada Lasley, Allison Lundy and Jasmyne Huynh
 
