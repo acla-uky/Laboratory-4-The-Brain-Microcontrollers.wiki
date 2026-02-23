@@ -42,7 +42,7 @@ void loop() {
 
 The loop section in this code commanded the LED to blink at a rate based on the designated `delay()` sections in the code. These delay durations could be manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this, we were able to lower the delay between the LED turning on vs the LED turning off to a number to where the LED appeared to the human eye to be emitting a constant light. The code used can be seen below with a default delay time of 1000 milliseconds. This knowledge was used in the next circuit and section of code. 
 
-Next, a potentiometer was connected as can be seen in Image 3 based on the reference circuit we used in Image 4. The potentiometer circuit was constructed on the same redboard as the first circuit with its variable resistance pin connected to A0, and allowed for the potentiometer to be used to manipulate the LED circuit using Code 2 shown below. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the default AnalogueReadSerial code (Code 2) was altered to include the LED signals so that the delay time would be the value of the variable on the value set by the potentiometer (Code 3). This can be seen in the code snippet below. 
+Next, a potentiometer was connected as can be seen in Image 3 based on the reference circuit we used in Image 4. The potentiometer circuit was constructed on the same redboard as the first circuit with its variable resistance pin connected to A0, and allowed for the potentiometer to be used to manipulate the LED circuit using Code 2 shown below. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the default AnalogueReadSerial code (Code Set 2) was altered to include the LED signals so that the delay time would be the value of the variable on the value set by the potentiometer (Code Set 3). This can be seen in the code snippet below. 
 
 <p align="center">
   <img width="380" height="415" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
@@ -74,7 +74,7 @@ void loop() {
   delay(1);        // delay in between reads for stability
 }
 ```
-<p align="center"> <em> Code 2. The default AnalogueReadSerial code as provided by the Arduino IDE program.  </em></p>
+<p align="center"> <em> Code Set 2. The default AnalogueReadSerial code as provided by the Arduino IDE program.  </em></p>
 
 ```c++ 
 // the loop routine runs over and over again forever:
@@ -94,7 +94,7 @@ void loop() {
 }
 
  ```
-<p align="center"> <em> Code 3. Code 2 with the LED write and delay commands added in with sensorValue as the delay duration.  </em></p>
+<p align="center"> <em> Code Set 3. Code Set 2 with the LED write and delay commands added in with sensorValue as the delay duration.  </em></p>
 
 Using this setup, we were able to alter the blinking rate of the LED using the potentiometer.
 
@@ -160,11 +160,11 @@ digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
   Serial.println(sensorValue); 
   delay(1);        // delay in between reads for stability 
  ```
-<p align = "center"> <em> Code 4. The code used to make the photoresistor detected values control the LED as a night light</em> </p>
+<p align = "center"> <em> Code Set 4. The code used to make the photoresistor detected values control the LED as a night light</em> </p>
 
 Using this, we were able to cause the LED to come on only when covered or in the dark.
 
-Lastly, we used PWM to create an LED dimmer. This was done by returning to the circuit from part two and changing the LED pin to one what was PWM capable. Using the `map()` function, we mapped the potentiometer range of 0 - 1023 to a range of 0 - 225. Using the mapped value, a scaled version of the potentiometer command was written to the LED, causing the light to dim as the knob was turned. This code is shown below in Code 5. 
+Lastly, we used PWM to create an LED dimmer. This was done by returning to the circuit from part two and changing the LED pin to one what was PWM capable. Using the `map()` function, we mapped the potentiometer range of 0 - 1023 to a range of 0 - 225. Using the mapped value, a scaled version of the potentiometer command was written to the LED, causing the light to dim as the knob was turned. This code is shown below in Code Set 5. 
 
 ```c++
 void setup() {
@@ -188,7 +188,7 @@ void loop() {
   delay(1);        // delay in between reads for stability
 }
 ```
-<p align = "center"> <em> Code 5. The code used to allow the potentiometer to dim the LED.</em> </p>
+<p align = "center"> <em> Code Set 5. The code used to allow the potentiometer to dim the LED.</em> </p>
 
 After completing this, we observed what a PMW signal looked like on an o-scope. At first, we saw the entire reading on the o-scope move up and down as we moved the potentiometer--this was because it was originally set to the AC setting, and because AC coupling sets 0 at the mean, turning the dial on the potentiometer changed what the output displayed as 0. After switching the o-scope to read DC, we were able to observe how turning the potentiometer effected the on and off signal. Examples of the different near-extremes can be seen below. 
 
@@ -207,14 +207,6 @@ After completing this, we observed what a PMW signal looked like on an o-scope. 
   <em>
   <br> Image 10. O-scope with digital signal on percentage low </em>
 </p>
-
-
-
-
-
-
-
-
 
 # Results
 
@@ -362,7 +354,6 @@ void loop() {
 
 ```
 In the loop, we used the `map()` function so that the read voltage from the potentiometer would be mapped to a value from 0 to 255, and then wrote the new mapped value to the LED pin using the `analogWrite` function. With this, we were able to use the potentiometer to dim the LED.
-
 
 # Discussion
 
