@@ -4,11 +4,10 @@ By: Ada Lasley, Allison Lundy and Jasmyne Huynh
 
 Submitted 2/23/26
 # Introduction
-The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts and circuit elements. We made an LED blink at different rates with Arduino IDE code, then based those rates on an added potentiometer, and lastly used a voltage threshold and photoresistor so it could act as a night light. Returning to the potentiometer allowed us to analyze Pulse Width Modulation (PMW) with digital and analog signal readings on an oscilloscope (o-scope). 
+The objective of this lab was to familiarize ourselves with the Arduino IDE and Red Board through various coding prompts to manipulate circuit elements. In this lab, we used Arduino IDE code to make an LED blink at different rates, controlled the blinking rates with a potentiometer, used a photoresistor and voltage threshold to make it act as a nightlight, and dimmed the LED using PWM mapping. We also analyzed Pulse Width Modulation (PMW) with digital and analog signal readings on an oscilloscope (o-scope). 
 
 # Methods/Tests
-The first circuit of this lab, which can be seen in image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in image 2. This circuit was made to connect to connect with the arduino IDE code below. This turned the LED on when connected and ran.  
-
+The first circuit of this lab, which can be seen in Image 1, was made based on the description provided in the lab manual. A reference circuit can be seen in Image 2. The series LED and resistor were connected to pin 13 in the RedBoard, allowing the LED to be manipulated with the Arduino IDE code below.
 
 <p align="center">
   <img width="380" height="400" alt="image" src= "
@@ -31,12 +30,6 @@ void setup() {
   // initialize digital pin LED_BUILTIN as an output. 
   pinMode(LED_BUILTIN, OUTPUT); 
 } 
-
-```
-<p align="center"> <em> Code Set 1. The code initially used to run the LED</em>
-
-Next, the wire connecting the circuit to its voltage source was moved to pin 13 so that PWM could be performed. This allowed the LED to begin blinking based on the rate designated in the code's delay section. This was a number manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this ability, we were able to lower this number to where the LED appeared to be a constant light. The code used can be seen below with a default delay time of 1000 milliseconds. This knowledge was used in the next circuit and section of code. 
-```c++
 // the loop function runs over and over again forever 
 void loop() { 
   digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level) 
@@ -45,9 +38,11 @@ void loop() {
   delay(1000);                       // wait for a second 
 } 
 ```
-<p align="center"> <em> Code Set 2. The code altered used to control the LED's frequency of blinking</em>
+<p align="center"> <em> Code Set 1. The code used to control the LED's frequency of blinking</em>
 
-Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code denoted "Code 3." This change was done by connection through pin A0 for the variable resistance. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
+The loop section in this code commanded the LED to blink at a rate based on the designated `delay()` sections in the code. These delay durations could be manually changed by the operator depending on how many milliseconds were wanted between each blink. Using this, we were able to lower the delay between the LED turning on vs the LED turning off to a number to where the LED appeared to the human eye to be emitting a constant light. The code used can be seen below with a default delay time of 1000 milliseconds. This knowledge was used in the next circuit and section of code. 
+
+Next, a potentiometer was connected as can be seen in Image 3 based on the reference circuit we used in Image 4. The potentiometer circuit was constructed on the same redboard as the first circuit with its variable resistance pin connected to A0, and allowed for the potentiometer to be used to manipulate the LED circuit using Code 2 shown below. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the default Code Read Analogue code (Code 2) was altered to include the LED signals so that the delay time would be the value of the variable on the value set by the potentiometer (Code 3). This can be seen in the code snippet below. 
 
 <p align="center">
   <img width="380" height="415" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
@@ -63,25 +58,47 @@ Next, a potentiometer was connected as can be seen in image 3 based on the refer
   <br> Image 4. The circuit diagram used for reference when adding a potentiometer </em>
 </p>
 
+```c++
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);        // delay in between reads for stability
+}
+```
+<p align="center"> <em> Code 2. The default Code Read Analogue code as provided by the Arduino IDE program.  </em></p>
+
 ```c++ 
-// the setup routine runs once when you press reset: 
-void setup() { 
-  // initialize serial communication at 9600 bits per second: 
-  Serial.begin(9600); 
-} 
-// the loop routine runs over and over again forever: 
-void loop() { 
-  // read the input on analog pin 0: 
-  int sensorValue = analogRead(A0); 
-  // print out the value you read: 
-  Serial.println(sensorValue); 
-  delay(1);        // delay in between reads for stability 
-} 
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                       // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+  delay(sensorValue);                       // wait for a second
+  
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);        // delay in between reads for stability
+
+}
 
  ```
-<p align="center"> <em> Code 3. The code used to relay information set by the potentiometer to the blinking speed </em></p>
+<p align="center"> <em> Code 3. Code 2 with the LED write and delay commands added in with sensorValue as the delay duration.  </em></p>
 
-Next, we replaced the potentiometer dial with a photo resistor in series with a resistor. This circuit and its reference diagram can both be seen below. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code further below. 
+Using this setup, we were able to alter the blinking rate of the LED using the potentiometer.
+
+Next, we replaced the potentiometer dial with a photoresistor in series with a resistor. This circuit and its reference diagram can both be seen below. This circuit was constructed on the same redboard as the first circuit and is shown below in Image 5.
 
 <p align="center">
   <img width="380" height="420" alt="image" src= "https://github.com/user-attachments/assets/7d8f3d6e-ccb7-43f1-9c3e-6ad9d96eed54"
@@ -145,7 +162,12 @@ digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
  ```
 <p align = "center"> <em> Code 4. The code used to make the photoresistor detected values control the LED as a night light</em> </p>
 
-Lastly, we observed what a PMW signal looked like on an o-scope. This was done by returning to the circuit from part two (where the potentiometer controlled the brightness of the LED). At first, we were looking at the analog signal which essentially vertically shifted our graphs up because the average was increasing. After switching the signal to be digital, we were able to analyze how the change in potentiometer dial effected the difference in the on and off signal. Examples of the different near-extremes can be seen below. 
+Using this, we were able to cause the LED to come on only when covered or in the dark.
+
+Lastly, we used PWM to create an LED dimmer. This was done by returning to the circuit from part two (where the potentiometer controlled the brightness of the LED).
+(WRITE ABOUT THE LED DIMMER THEY FORGOT THE LED DIMMER AGJLKGHJDAHDLJK)
+
+observed what a PMW signal looked like on an o-scope. This was done by returning to the circuit from part two (where the potentiometer controlled the brightness of the LED). At first, we were looking at the analog signal which essentially vertically shifted our graphs up because the average was increasing. After switching the signal to be digital, we were able to analyze how the change in potentiometer dial effected the difference in the on and off signal. Examples of the different near-extremes can be seen below. 
 
 <p align="center">
   <img width="597" height="540" alt="image" src= "https://github.com/user-attachments/assets/d54f4c15-f45f-479d-8d2d-4ef5c3b6b75f"
