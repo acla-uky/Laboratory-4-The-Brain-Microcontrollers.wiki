@@ -47,7 +47,7 @@ void loop() {
 ```
 <p align="center"> <em> Code Set 2. The code altered used to control the LED's frequency of blinking</em>
 
-Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code denoted "Code 3." This change was done by connection through pin A0 for the variable resistance provided by the potentiometer. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
+Next, a potentiometer was connected as can be seen in image 3 based on the reference circuit we used in image 4. This circuit was constructed on the same redboard as the first circuit, and was used to control the LED circuit using the code denoted "Code 3." This change was done by connection through pin A0 for the variable resistance. It was confirmed that the Baud Rate on the serial monitor was 9600 bps, and the code was altered from the initial to base the delay time on the value set by the potentiometer. This can be seen in the code snippet below. 
 
 <p align="center">
   <img width="380" height="415" alt="image" src= "https://github.com/user-attachments/assets/7c09094e-211b-4dda-9865-d93ce978138d"
